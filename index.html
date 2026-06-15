@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NaTech 8 - Kapitel 4: Chemische Reaktionen erforschen</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background-color: #f4f1ec;
+  color: #2b2b2b;
+  line-height: 1.5;
+  padding-bottom: 40px;
+}
+
+header {
+  background-color: #e8923c;
+  color: #ffffff;
+  padding: 20px 16px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+header p {
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: #ffffff;
+  border-bottom: 2px solid #e8923c;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav button {
+  flex: 1 1 auto;
+  min-width: 90px;
+  padding: 12px 6px;
+  background-color: #ffffff;
+  border: none;
+  border-right: 1px solid #e0ddd6;
+  font-size: 13px;
+  font-weight: bold;
+  color: #6b6b6b;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+nav button.active {
+  background-color: #e8923c;
+  color: #ffffff;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.tabcontent {
+  display: none;
+}
+
+.tabcontent.active {
+  display: block;
+}
+
+h2 {
+  color: #d97b2a;
+  border-bottom: 3px solid #e8923c;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  font-size: 20px;
+}
+
+h3 {
+  color: #b5651d;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+p {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  border-left: 5px solid #e8923c;
+}
+
+.card h4 {
+  color: #b5651d;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.card p {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.eq {
+  background-color: #fdf3e7;
+  border: 1px solid #e8923c;
+  border-radius: 8px;
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 8px 0;
+  color: #8a4a10;
+}
+
+.info-box {
+  background-color: #eef6ee;
+  border-left: 5px solid #4a8c4a;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.info-box strong {
+  color: #2e6b2e;
+}
+
+.warning-box {
+  background-color: #fdeeee;
+  border-left: 5px solid #c0524a;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 16px 0;
+  font-size: 13px;
+  background-color: #ffffff;
+}
+
+table caption {
+  font-weight: bold;
+  text-align: left;
+  margin-bottom: 6px;
+  color: #b5651d;
+}
+
+th, td {
+  border: 1px solid #e0ddd6;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #f7e3cd;
+  color: #8a4a10;
+}
+
+/* Subchapter selector */
+.subchapter-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.subchapter-select button {
+  flex: 1 1 auto;
+  min-width: 80px;
+  padding: 10px 8px;
+  border: 2px solid #e8923c;
+  background-color: #ffffff;
+  color: #b5651d;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.subchapter-select button.active {
+  background-color: #e8923c;
+  color: #ffffff;
+}
+
+/* Flashcards */
+.flashcard-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+.flashcard-controls select,
+.flashcard-controls button {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 2px solid #e8923c;
+  font-size: 14px;
+  font-family: inherit;
+  background-color: #ffffff;
+  color: #b5651d;
+}
+
+.flashcard-controls button {
+  background-color: #e8923c;
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.flashcard-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flashcard {
+  width: 100%;
+  max-width: 500px;
+  min-height: 200px;
+  background-color: #ffffff;
+  border: 2px solid #e8923c;
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 12px;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+}
+
+.flashcard-front {
+  font-weight: bold;
+  color: #2b2b2b;
+}
+
+.flashcard-back {
+  color: #2e6b2e;
+}
+
+.flashcard-back .term {
+  font-weight: bold;
+  color: #b5651d;
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.flashcard-nav {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.flashcard-nav button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+  color: #ffffff;
+}
+
+.btn-prev, .btn-next { background-color: #6b6b6b; }
+.btn-know { background-color: #4a8c4a; }
+.btn-dontknow { background-color: #c0524a; }
+
+.flashcard-progress {
+  font-size: 13px;
+  color: #6b6b6b;
+  margin-bottom: 14px;
+}
+
+.flashcard-summary {
+  background-color: #fdf3e7;
+  border: 2px solid #e8923c;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Quiz */
+.quiz-setup {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.quiz-setup label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 10px 0 6px 0;
+  color: #b5651d;
+}
+
+.quiz-setup select,
+.quiz-setup button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #e8923c;
+  font-size: 15px;
+  font-family: inherit;
+  background-color: #ffffff;
+  color: #2b2b2b;
+}
+
+.quiz-setup button {
+  background-color: #e8923c;
+  color: #ffffff;
+  font-weight: bold;
+  margin-top: 14px;
+  cursor: pointer;
+}
+
+.quiz-question {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.quiz-meta {
+  font-size: 12px;
+  color: #999999;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.quiz-meta.easy { color: #4a8c4a; }
+.quiz-meta.medium { color: #d9a02a; }
+.quiz-meta.hard { color: #c0524a; }
+
+.quiz-question h4 {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: #2b2b2b;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-option {
+  padding: 10px 14px;
+  border: 2px solid #e0ddd6;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  background-color: #fafafa;
+}
+
+.quiz-option.correct {
+  background-color: #e6f4e6;
+  border-color: #4a8c4a;
+  font-weight: bold;
+}
+
+.quiz-option.incorrect {
+  background-color: #fbe8e6;
+  border-color: #c0524a;
+}
+
+.quiz-option.disabled {
+  pointer-events: none;
+}
+
+.quiz-explanation {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background-color: #fdf3e7;
+  border-radius: 8px;
+  font-size: 13px;
+  display: none;
+}
+
+.quiz-explanation.show {
+  display: block;
+}
+
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.quiz-nav button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #e8923c;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.quiz-nav button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.quiz-result {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.score-ring {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 10px solid #e8923c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: bold;
+  color: #b5651d;
+  margin: 0 auto 16px auto;
+}
+
+.formula-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 600px) {
+  .formula-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.molecule-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0;
+  flex-wrap: wrap;
+}
+
+.atom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.atom-h { background-color: #b0b0b0; width: 24px; height: 24px; }
+.atom-o { background-color: #d44a3c; }
+.atom-c { background-color: #555555; }
+.atom-cu { background-color: #c87f4a; }
+.atom-ag { background-color: #aaaaaa; }
+.atom-fe { background-color: #8a8a8a; }
+.atom-mg { background-color: #88c070; }
+.atom-na { background-color: #6f9bd1; }
+.atom-cl { background-color: #6fbf6f; }
+
+.arrow-symbol {
+  font-size: 22px;
+  font-weight: bold;
+  color: #b5651d;
+  padding: 0 6px;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #999999;
+  margin-top: 30px;
+  padding: 10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Kapitel 4: Chemische Reaktionen erforschen</h1>
+  <p>NaTech 8 - Lern- und Übungsmaterial zum Repetieren</p>
+</header>
+
+<nav id="mainNav">
+  <button class="navbtn active" data-tab="ueberblick">Überblick</button>
+  <button class="navbtn" data-tab="begriffe">Begriffe</button>
+  <button class="navbtn" data-tab="karten">Lernkärtchen</button>
+  <button class="navbtn" data-tab="quiz">Quiz</button>
+</nav>
+
+<main>
+
+  <!-- ===================== TAB: ÜBERBLICK ===================== -->
+  <div class="tabcontent active" id="ueberblick">
+    <h2>Überblick über das Kapitel</h2>
+    <p>In diesem Kapitel hast du dich mit chemischen Reaktionen beschäftigt. Hier siehst du die wichtigsten Inhalte jedes Unterkapitels im Überblick. Nutze diese Seite zum Repetieren.</p>
+
+    <h3>4.1 / 4.2 - Eine chemische Reaktion: Aufnahme von Sauerstoff</h3>
+    <div class="card">
+      <h4>Was ist eine chemische Reaktion?</h4>
+      <p>Bei chemischen Reaktionen werden Stoffe umgewandelt. Es entstehen neue Stoffe mit neuen Eigenschaften. Dabei gibt es immer eine stoffliche Veränderung (neue Stoffe entstehen) und eine energetische Veränderung (Energie wird frei oder benötigt).</p>
+    </div>
+    <div class="card">
+      <h4>Das Feuerdreieck</h4>
+      <p>Ein Feuer braucht drei Dinge: <strong>Brennstoff, Sauerstoff und Hitze</strong>. Fehlt eines davon, kann das Feuer nicht brennen oder erlischt. Die Feuerwehr löscht ein Feuer, indem sie eine dieser drei Seiten entfernt (z. B. Wasser kühlt = Hitze weg, Kohlenstoffdioxidlöscher verdrängt Sauerstoff, Löschdecke trennt Brennstoff vom Sauerstoff).</p>
+    </div>
+    <div class="card">
+      <h4>Oxide entstehen bei Sauerstoffaufnahme</h4>
+      <p>Wenn ein Stoff mit Sauerstoff reagiert, entsteht ein <strong>Oxid</strong>. Beispiele: Beim Verbrennen von Kohle entsteht Kohlenstoffdioxid (bei wenig Sauerstoff auch Kohlenstoffmonoxid). Beim Rosten von Eisen entstehen Eisenoxide.</p>
+    </div>
+    <div class="card">
+      <h4>Verbrennung von organischen Stoffen</h4>
+      <p>Organische Stoffe enthalten Kohlenstoff- und Wasserstoffatome (z. B. Wachs, Holz, Zucker, Lebewesen). Bei der Verbrennung von organischen Stoffen entstehen immer <strong>Kohlenstoffdioxid und Wasser</strong>. Kohlenstoffdioxid trübt Kalkwasser, Wasser lässt wasserfreies Kupfersulfat blau werden.</p>
+    </div>
+    <div class="card">
+      <h4>Der Kupferbrief</h4>
+      <p>Wird Kupfer stark erhitzt, reagiert das Kupfer auf der Aussenseite mit dem Sauerstoff der Luft. Es entsteht eine braunschwarze Schicht aus <strong>Kupferoxid</strong>. Im Inneren des Kupferbriefs war fast kein Sauerstoff vorhanden, deshalb hat das Kupfer dort nicht reagiert und bleibt glänzend.</p>
+    </div>
+
+    <h3>4.3 - Abgabe von Sauerstoff</h3>
+    <div class="card">
+      <h4>Elektrolyse von Wasser</h4>
+      <p>Bei der <strong>Elektrolyse</strong> wird eine Verbindung mithilfe von elektrischem Strom in ihre Bestandteile zerlegt. Wasser (H<sub>2</sub>O) wird in Wasserstoff (H<sub>2</sub>) und Sauerstoff (O<sub>2</sub>) zerlegt. Am Minuspol entsteht doppelt so viel Wasserstoff wie Sauerstoff am Pluspol.</p>
+      <div class="eq">2 H<sub>2</sub>O &rarr; 2 H<sub>2</sub> + O<sub>2</sub></div>
+    </div>
+    <div class="card">
+      <h4>Nachweisreaktionen</h4>
+      <p><strong>Glimmspanprobe</strong> (Nachweis von Sauerstoff): Ein glimmender Holzspan glimmt in reinem Sauerstoff hell auf (positive Probe). Ohne Sauerstoff erlischt der Span (negative Probe).</p>
+      <p><strong>Knallgasprobe</strong> (Nachweis von Wasserstoff): Reines Wasserstoffgas verbrennt mit einem leisen, ploppenden Geräusch. Ein Wasserstoff-Luft-Gemisch (Knallgas) verbrennt mit einem lauten, pfeifenden Geräusch (positive Probe).</p>
+    </div>
+    <div class="card">
+      <h4>Sauerstoff von Silberoxid abspalten</h4>
+      <p>Erhitzt man schwarzes Silberoxid (Ag<sub>2</sub>O), entsteht glänzendes, silbrig-leitfähiges Silber und gasförmiger Sauerstoff. Bei Silberoxid gelingt die Abspaltung von Sauerstoff durch Erhitzen alleine - das geht nicht bei allen Oxiden.</p>
+      <div class="eq">2 Ag<sub>2</sub>O &rarr; 4 Ag + O<sub>2</sub></div>
+    </div>
+    <div class="card">
+      <h4>Reaktionsgleichungen in Symbolschreibweise</h4>
+      <p>Eine Reaktionsgleichung zeigt Ausgangsstoffe und Produkte mit einem Reaktionspfeil dazwischen. Links und rechts des Pfeils müssen <strong>gleich viele Atome jeder Sorte</strong> stehen (wie bei einer Gleichung). Mit Pluszeichen werden mehrere Stoffe verbunden. Es werden immer die kleinstmöglichen Zahlen verwendet.</p>
+    </div>
+
+    <h3>4.4 - Austausch von Sauerstoff</h3>
+    <div class="card">
+      <h4>Sauerstofftauschreaktionen</h4>
+      <p>Bei einer <strong>Sauerstofftauschreaktion</strong> gibt ein Oxid Sauerstoff ab und ein anderer Stoff nimmt diesen gleichzeitig auf. Der Stoff, der dem Oxid den Sauerstoff wegnimmt, heisst <strong>Reduktionsmittel</strong>.</p>
+    </div>
+    <div class="card">
+      <h4>Thermit-Reaktion</h4>
+      <p>Eisenoxid reagiert mit Aluminium. Aluminium hat stärkere Bindungskräfte zum Sauerstoff als Eisen, deshalb nimmt es dem Eisenoxid den Sauerstoff weg. Es entstehen Eisen (flüssig, sehr heiss) und Aluminiumoxid. Diese Reaktion wird zum Schweissen von Eisenbahnschienen genutzt.</p>
+      <div class="eq">Eisenoxid + Aluminium &rarr; Eisen + Aluminiumoxid</div>
+    </div>
+    <div class="card">
+      <h4>Kupferoxid + Kohlenstoff</h4>
+      <p>Kohlenstoff ist ein Reduktionsmittel für Kupferoxid: Kupferoxid gibt Sauerstoff ab, Kohlenstoff nimmt ihn auf. Es entstehen Kupfer und Kohlenstoffdioxid (Nachweis mit Kalkwasser).</p>
+      <div class="eq">2 CuO + C &rarr; 2 Cu + CO<sub>2</sub></div>
+    </div>
+    <div class="card">
+      <h4>Reduktionsmittel und Metallgewinnung</h4>
+      <p>Edle Metalle (Gold, Silber, Platin) kommen in der Natur elementar vor und brennen nicht. Unedle Metalle kommen nur als Oxide vor. Um das Metall zu gewinnen, braucht man ein Reduktionsmittel, das dem Metalloxid den Sauerstoff wegnimmt (z. B. Kohle im Hochofen bei der Eisengewinnung).</p>
+    </div>
+
+    <h3>4.5 - Die Energie von chemischen Reaktionen</h3>
+    <div class="card">
+      <h4>Aktivierungsenergie</h4>
+      <p>Damit eine chemische Reaktion startet, muss meist zuerst <strong>Aktivierungsenergie</strong> zugeführt werden. Diese bringt die Ausgangsstoffe in den "reaktionsbereiten Zustand".</p>
+    </div>
+    <div class="card">
+      <h4>Exotherme Reaktion</h4>
+      <p>Bei einer <strong>exothermen Reaktion</strong> wird Energie frei (abgegeben). Die Ausgangsstoffe besitzen mehr chemische Energie als die Produkte. Die Differenz wird als Wärme und/oder Licht freigesetzt. Beispiel: Verbrennungen, Thermit-Reaktion.</p>
+    </div>
+    <div class="card">
+      <h4>Endotherme Reaktion</h4>
+      <p>Bei einer <strong>endothermen Reaktion</strong> muss dauernd Energie zugeführt werden, damit sie abläuft. Die Produkte besitzen mehr chemische Energie als die Ausgangsstoffe. Beispiel: Elektrolyse von Wasser, Karamellisierung von Zucker.</p>
+    </div>
+    <div class="card">
+      <h4>Katalysator</h4>
+      <p>Ein <strong>Katalysator</strong> senkt die Aktivierungsenergie einer Reaktion, sodass diese leichter ablaufen kann. Der Katalysator wird dabei nicht verbraucht. Beispiel: Stoffe aus Asche wirken als Katalysator für die Verbrennung von Zucker.</p>
+    </div>
+
+    <h3>4.6 - Atome mögen es edel</h3>
+    <div class="card">
+      <h4>Aufbau eines Atoms</h4>
+      <p>Ein Atom besteht aus dem <strong>Atomkern</strong> (mit positiv geladenen <strong>Protonen</strong>) und negativ geladenen <strong>Elektronen</strong>, die sich um den Kern bewegen. Die äussersten Elektronen sind für chemische Reaktionen verantwortlich.</p>
+    </div>
+    <div class="card">
+      <h4>Edelgase</h4>
+      <p>Edelgase (18. Gruppe im Periodensystem) geben keine Elektronen ab und nehmen keine auf. Deshalb gehen sie keine chemischen Reaktionen ein.</p>
+    </div>
+    <div class="card">
+      <h4>Ionen: Kationen und Anionen</h4>
+      <p><strong>Metalle</strong> geben Elektronen ab und werden dadurch positiv geladen: <strong>Kationen</strong>. <strong>Nichtmetalle</strong> nehmen Elektronen auf und werden dadurch negativ geladen: <strong>Anionen</strong>. Geladene Atome heissen allgemein <strong>Ionen</strong>.</p>
+    </div>
+    <div class="card">
+      <h4>Salze, Metalle und Moleküle</h4>
+      <p><strong>Salze</strong> entstehen, wenn Metall-Atome (Kationen) und Nichtmetall-Atome (Anionen) sich durch ihre gegensätzliche Ladung anziehen und ein Gitter bilden (z. B. Kochsalz NaCl).</p>
+      <p><strong>Metallgitter</strong> entstehen, wenn nur Metall-Atome aufeinandertreffen: Die Kationen werden von frei beweglichen Elektronen zusammengehalten.</p>
+      <p><strong>Moleküle</strong> entstehen, wenn Nichtmetall-Atome aufeinandertreffen: Sie teilen sich Elektronen (z. B. Methan CH<sub>4</sub>, Wasser H<sub>2</sub>O).</p>
+    </div>
+    <div class="card">
+      <h4>Polare Moleküle</h4>
+      <p>Im Wasser-Molekül zieht das Sauerstoff-Atom die gemeinsamen Elektronen stärker an sich. Dadurch ist das Sauerstoff-Atom leicht negativ (&delta;-) und die Wasserstoff-Atome leicht positiv (&delta;+) geladen. Ein solches Molekül heisst <strong>polar</strong>.</p>
+    </div>
+    <div class="card">
+      <h4>Stoffeigenschaften erklären</h4>
+      <p><strong>Schmelzpunkt:</strong> Salze und Metalle haben hohe Schmelzpunkte (starke Gitterkräfte).</p>
+      <p><strong>Elektrische Leitfähigkeit:</strong> Metalle leiten immer (frei bewegliche Elektronen). Salze leiten nur geschmolzen oder gelöst (bewegliche Ionen).</p>
+      <p><strong>Verformbarkeit:</strong> Metalle sind verformbar (Gitter passt sich an). Salze sind spröde (Gitter zerbricht bei Verschiebung, da gleiche Ladungen sich abstossen).</p>
+    </div>
+    <div class="card">
+      <h4>Salz löst sich in Wasser</h4>
+      <p>Die leicht positiven Wasserstoff-Atome der Wasser-Moleküle lagern sich an die Anionen (Cl<sup>-</sup>) an, die leicht negativen Sauerstoff-Atome an die Kationen (Na<sup>+</sup>). So lösen sich einzelne Ionen aus dem Salzgitter.</p>
+    </div>
+
+    <h3>4.7 - Säuren und Basen</h3>
+    <div class="card">
+      <h4>Entstehung saurer und basischer Lösungen</h4>
+      <p>Löst sich ein <strong>Nichtmetalloxid</strong> in Wasser, entsteht eine <strong>saure Lösung</strong> (z. B. Schwefeldioxid &rarr; saure Lösung). Löst sich ein <strong>Metalloxid</strong> in Wasser, entsteht eine <strong>basische Lösung</strong> (z. B. Magnesiumoxid &rarr; basische Lösung).</p>
+    </div>
+    <div class="card">
+      <h4>Säuren und Basen nach Brønsted</h4>
+      <p><strong>Säuren</strong> sind Stoffe, die Wasserstoff-Ionen (H<sup>+</sup>) abgeben können. Dabei entstehen H<sub>3</sub>O<sup>+</sup>-Ionen.</p>
+      <p><strong>Basen</strong> sind Stoffe, die Wasserstoff-Ionen (H<sup>+</sup>) aufnehmen können. Dabei entsteht ein OH<sup>-</sup>-Ion.</p>
+    </div>
+    <table>
+      <caption>Wichtige Säuren und Basen</caption>
+      <tr><th>Säure</th><th>Formel</th><th>Base</th><th>Formel</th></tr>
+      <tr><td>Salzsäure</td><td>HCl</td><td>Natriumhydroxid (Natronlauge)</td><td>NaOH</td></tr>
+      <tr><td>Schwefelsäure</td><td>H<sub>2</sub>SO<sub>4</sub></td><td>Kaliumhydroxid (Kalilauge)</td><td>KOH</td></tr>
+      <tr><td>Kohlensäure</td><td>H<sub>2</sub>CO<sub>3</sub></td><td>Ammoniak (Salmiakgeist)</td><td>NH<sub>3</sub></td></tr>
+      <tr><td>Essigsäure</td><td>CH<sub>3</sub>COOH</td><td>Calciumhydroxid (Kalkwasser)</td><td>Ca(OH)<sub>2</sub></td></tr>
+    </table>
+    <div class="card">
+      <h4>Der pH-Wert</h4>
+      <p>Der pH-Wert gibt an, wie sauer oder basisch eine Lösung ist (Skala 0-14). <strong>pH &lt; 7</strong>: sauer. <strong>pH = 7</strong>: neutral. <strong>pH &gt; 7</strong>: basisch. Je kleiner der pH-Wert, desto mehr H<sub>3</sub>O<sup>+</sup>-Ionen sind enthalten.</p>
+    </div>
+    <div class="card">
+      <h4>Eigenschaften von Säuren und Basen</h4>
+      <p>Saure und basische Lösungen verursachen <strong>Farbveränderungen bei Indikatoren</strong>. Saure Lösungen lösen Kalk und unedle Metalle und können ätzend sein. Basische Lösungen werden häufig zur Reinigung verwendet (Waschmittel, Putzmittel).</p>
+    </div>
+
+    <h3>4.8 - Neutralisation von Säuren und Basen</h3>
+    <div class="card">
+      <h4>Neutralisation</h4>
+      <p>Kommen eine saure und eine basische Lösung im richtigen Verhältnis zusammen, entstehen <strong>Wasser und ein Salz</strong>. Dieser Vorgang heisst <strong>Neutralisation</strong>.</p>
+      <div class="eq">Säure + Base &rarr; Salz + Wasser</div>
+    </div>
+    <div class="card">
+      <h4>Beispiel: Salzsäure + Natronlauge</h4>
+      <p>HCl gibt ein H<sup>+</sup>-Ion an ein H<sub>2</sub>O-Molekül ab &rarr; es entstehen Cl<sup>-</sup> und H<sub>3</sub>O<sup>+</sup>. NaOH reagiert mit einem H<sub>2</sub>O-Molekül &rarr; es entstehen Na<sup>+</sup> und OH<sup>-</sup>. Bei der Neutralisation gibt H<sub>3</sub>O<sup>+</sup> ein H<sup>+</sup>-Ion an OH<sup>-</sup> ab &rarr; 2 Wassermoleküle entstehen. Cl<sup>-</sup> und Na<sup>+</sup> bleiben gelöst und bilden beim Eindampfen Kochsalz (NaCl).</p>
+    </div>
+    <div class="info-box"><strong>Gut zu wissen:</strong> Natriumhydrogencarbonat (Natron, NaHCO<sub>3</sub>) reagiert mit Säuren ähnlich: Die Hydrogencarbonat-Anionen nehmen H<sup>+</sup>-Ionen auf und bilden Kohlensäure, die zu Kohlenstoffdioxid und Wasser zerfällt (deshalb steigen Blasen auf).</div>
+
+    <h3>4.9 - Naturwissenschaftliche Arbeitsweisen anwenden</h3>
+    <div class="card">
+      <h4>Stoffe untersuchen und identifizieren</h4>
+      <p>In diesem Unterkapitel hast du gelernt, wie man systematisch vorgeht, um unbekannte Stoffe zu identifizieren: Informationen über Eigenschaften und Gefahrenpotenzial sammeln, Versuche planen, Vorsichtsmassnahmen beachten, Beobachtungen protokollieren und einen Bericht erstellen. Dabei kommen Nachweisverfahren wie Glimmspanprobe, Knallgasprobe und Indikatoren zum Einsatz.</p>
+    </div>
+
+    <h3>Das Kapitel als Ganzes - die roten Fäden</h3>
+    <div class="info-box">
+      <strong>Sauerstoffreaktionen:</strong> Stoffe können Sauerstoff <strong>aufnehmen</strong> (Oxidation, z. B. Verbrennung, Rosten), <strong>abgeben</strong> (Sauerstoffabspaltung, z. B. Elektrolyse, Erhitzen von Silberoxid) oder <strong>austauschen</strong> (Sauerstofftauschreaktion mit Reduktionsmittel, z. B. Thermit-Reaktion).
+    </div>
+    <div class="info-box">
+      <strong>Energie:</strong> Jede chemische Reaktion braucht Aktivierungsenergie zum Start. Danach läuft sie exotherm (Energie wird frei) oder endotherm (Energie wird dauernd benötigt) ab. Ein Katalysator senkt die Aktivierungsenergie.
+    </div>
+    <div class="info-box">
+      <strong>Teilchenmodell:</strong> Atome bestehen aus Atomkern (Protonen) und Elektronen. Metalle geben Elektronen ab (Kationen), Nichtmetalle nehmen sie auf (Anionen). Daraus entstehen Salze, Metallgitter oder Moleküle - das erklärt Schmelzpunkt, Leitfähigkeit und Verformbarkeit.
+    </div>
+    <div class="info-box">
+      <strong>Säuren, Basen, Neutralisation:</strong> Säuren geben H<sup>+</sup>-Ionen ab, Basen nehmen sie auf. Der pH-Wert zeigt, wie sauer oder basisch eine Lösung ist. Bei der Neutralisation entstehen aus Säure und Base ein Salz und Wasser.
+    </div>
+  </div>
+
+  <!-- ===================== TAB: BEGRIFFE ===================== -->
+  <div class="tabcontent" id="begriffe">
+    <h2>Wichtige Fachbegriffe</h2>
+    <p>Hier findest du alle wichtigen Fachbegriffe des Kapitels mit kurzen Erklärungen, geordnet nach Unterkapitel.</p>
+
+    <h3>4.1 / 4.2 Sauerstoffaufnahme</h3>
+    <table>
+      <tr><th>Begriff</th><th>Erklärung</th></tr>
+      <tr><td>Chemische Reaktion</td><td>Umwandlung von Stoffen in neue Stoffe mit neuen Eigenschaften (stoffliche und energetische Veränderung)</td></tr>
+      <tr><td>Feuerdreieck</td><td>Brennstoff, Sauerstoff und Hitze - alle drei werden für ein Feuer benötigt</td></tr>
+      <tr><td>Oxid</td><td>Sauerstoffhaltige Verbindung, die bei Sauerstoffaufnahme entsteht</td></tr>
+      <tr><td>Organische Stoffe</td><td>Stoffe, die Kohlenstoff- und Wasserstoffatome enthalten (z. B. Wachs, Holz, Lebewesen)</td></tr>
+      <tr><td>Kühlfalle</td><td>Eisgekühltes U-Rohr, in dem sich Wasser aus der Verbrennung absetzt (Nachweis mit Kupfersulfat)</td></tr>
+      <tr><td>Kalkwasser</td><td>Wird trüb, wenn Kohlenstoffdioxid hineingeleitet wird (Nachweis für CO<sub>2</sub>)</td></tr>
+    </table>
+
+    <h3>4.3 Sauerstoffabgabe</h3>
+    <table>
+      <tr><th>Begriff</th><th>Erklärung</th></tr>
+      <tr><td>Elektrolyse</td><td>Zerlegung einer Verbindung in ihre Bestandteile mithilfe von elektrischem Strom</td></tr>
+      <tr><td>Glimmspanprobe</td><td>Nachweisverfahren für Sauerstoff: ein glimmender Span glimmt heller auf (positiv)</td></tr>
+      <tr><td>Knallgasprobe</td><td>Nachweisverfahren für Wasserstoff: lautes Pfeifen (Gemisch) oder leises Ploppen (rein)</td></tr>
+      <tr><td>Knallgas</td><td>Gemisch aus Wasserstoff und Luft</td></tr>
+      <tr><td>Reaktionsgleichung</td><td>Beschreibung einer chemischen Reaktion mit Formeln, Ausgangsstoffen, Pfeil und Produkten</td></tr>
+      <tr><td>Reaktionspfeil</td><td>Zeigt von Ausgangsstoffen zu Produkten, bedeutet "wird umgewandelt in"</td></tr>
+    </table>
+
+    <h3>4.4 Sauerstoffaustausch</h3>
+    <table>
+      <tr><th>Begriff</th><th>Erklärung</th></tr>
+      <tr><td>Sauerstofftauschreaktion</td><td>Ein Oxid gibt Sauerstoff ab, ein anderer Stoff nimmt ihn gleichzeitig auf</td></tr>
+      <tr><td>Reduktionsmittel</td><td>Stoff, der einem anderen Stoff Sauerstoff wegnimmt</td></tr>
+      <tr><td>Thermit-Reaktion</td><td>Eisenoxid + Aluminium &rarr; Eisen + Aluminiumoxid; liefert sehr viel Hitze, genutzt zum Schienenschweissen</td></tr>
+      <tr><td>Erz</td><td>Gesteinsmaterial, das ein Oxid eines unedlen Metalls enthält</td></tr>
+      <tr><td>Brandfördernd</td><td>Eigenschaft von Stoffen, aus denen Sauerstoff einfach abgespalten werden kann (GHS-Symbol)</td></tr>
+      <tr><td>Explosionsgefährlich</td><td>Eigenschaft eines Gemischs aus einem sauerstoffabspaltenden und einem sauerstoffanziehenden Stoff</td></tr>
+    </table>
+
+    <h3>4.5 Energie von Reaktionen</h3>
+    <table>
+      <tr><th>Begriff</th><th>Erklärung</th></tr>
+      <tr><td>Aktivierungsenergie</td><td>Energie, die zugeführt werden muss, damit eine Reaktion startet</td></tr>
+      <tr><td>Exotherme Reaktion</td><td>Reaktion, bei der Energie frei wird (Produkte haben weniger Energie als Ausgangsstoffe)</td></tr>
+      <tr><td>Endotherme Reaktion</td><td>Reaktion, bei der dauernd Energie zugeführt werden muss (Produkte haben mehr Energie als Ausgangsstoffe)</td></tr>
+      <tr><td>Katalysator</td><td>Stoff, der die Aktivierungsenergie senkt, ohne selbst verbraucht zu werden</td></tr>
+      <tr><td>Energiediagramm</td><td>Darstellung der Energiemenge von Ausgangsstoffen und Produkten über die Zeit</td></tr>
+    </table>
+
+    <h3>4.6 Atomaufbau und Bindungen</h3>
+    <table>
+      <tr><th>Begriff</th><th>Erklärung</th></tr>
+      <tr><td>Atomkern</td><td>Zentrum des Atoms, enthält positiv geladene Protonen</td></tr>
+      <tr><td>Proton</td><td>Positiv geladenes Teilchen im Atomkern</td></tr>
+      <tr><td>Elektron</td><td>Negativ geladenes Teilchen, bewegt sich um den Atomkern</td></tr>
+      <tr><td>Edelgas</td><td>Element der 18. Gruppe, gibt keine Elektronen ab/auf, geht keine Reaktionen ein</td></tr>
+      <tr><td>Kation</td><td>Positiv geladenes Atom (Metall-Atom, das Elektronen abgegeben hat)</td></tr>
+      <tr><td>Anion</td><td>Negativ geladenes Atom (Nichtmetall-Atom, das Elektronen aufgenommen hat)</td></tr>
+      <tr><td>Ion</td><td>Allgemeiner Begriff für geladene Atome (Kationen oder Anionen)</td></tr>
+      <tr><td>Salz</td><td>Verbindung aus Metall-Kationen und Nichtmetall-Anionen, bildet ein Gitter</td></tr>
+      <tr><td>Metallgitter</td><td>Anordnung von Metall-Kationen, zusammengehalten durch frei bewegliche Elektronen</td></tr>
+      <tr><td>Molekül</td><td>Verbindung von Nichtmetall-Atomen, die sich Elektronen teilen</td></tr>
+      <tr><td>Polares Molekül</td><td>Molekül mit leicht positiven und leicht negativen Bereichen (z. B. Wasser)</td></tr>
+      <tr><td>Schmelzpunkt</td><td>Temperatur, bei der ein Stoff von fest zu flüssig wird; abhängig von der Stärke der Teilchenbindung</td></tr>
+    </table>
+
+    <h3>4.7 Säuren und Basen</h3>
+    <table>
+      <tr><th>Begriff</th><th>Erklärung</th></tr>
+      <tr><td>Saure Lösung</td><td>Entsteht z. B. wenn ein Nichtmetalloxid in Wasser gelöst wird; pH &lt; 7</td></tr>
+      <tr><td>Basische Lösung</td><td>Entsteht z. B. wenn ein Metalloxid in Wasser gelöst wird; pH &gt; 7</td></tr>
+      <tr><td>Säure (Brønsted)</td><td>Stoff, der Wasserstoff-Ionen (H<sup>+</sup>) abgeben kann</td></tr>
+      <tr><td>Base (Brønsted)</td><td>Stoff, der Wasserstoff-Ionen (H<sup>+</sup>) aufnehmen kann</td></tr>
+      <tr><td>H<sub>3</sub>O<sup>+</sup>-Ion</td><td>Entsteht, wenn ein H<sup>+</sup>-Ion an ein Wassermolekül bindet</td></tr>
+      <tr><td>OH<sup>-</sup>-Ion</td><td>Entsteht, wenn ein Wassermolekül ein H<sup>+</sup>-Ion abgibt</td></tr>
+      <tr><td>pH-Wert</td><td>Zahl von 0 bis 14, gibt an, wie sauer (&lt;7) oder basisch (&gt;7) eine Lösung ist; 7 = neutral</td></tr>
+      <tr><td>Indikator</td><td>Farbstoff, der durch Farbveränderung den pH-Wert anzeigt</td></tr>
+      <tr><td>Lauge</td><td>Umgangssprachliche Bezeichnung für eine basische Lösung</td></tr>
+      <tr><td>Ätzend</td><td>Eigenschaft vieler Säuren und Basen, die unedle Metalle und organische Stoffe zerstören</td></tr>
+    </table>
+
+    <h3>4.8 Neutralisation</h3>
+    <table>
+      <tr><th>Begriff</th><th>Erklärung</th></tr>
+      <tr><td>Neutralisation</td><td>Reaktion einer Säure mit einer Base im richtigen Verhältnis; es entstehen Salz und Wasser</td></tr>
+      <tr><td>Säure-Anion</td><td>Negatives Ion, das aus der Säure stammt und nach der Neutralisation im Wasser gelöst bleibt</td></tr>
+      <tr><td>Titration</td><td>Verfahren, bei dem eine Lösung mit bekannter Konzentration tropfenweise zugegeben wird, um die Konzentration einer anderen Lösung zu bestimmen</td></tr>
+    </table>
+  </div>
+
+  <!-- ===================== TAB: LERNKÄRTCHEN ===================== -->
+  <div class="tabcontent" id="karten">
+    <h2>Lernkärtchen</h2>
+    <p>Tippe auf ein Kärtchen, um die Antwort zu sehen. Wähle ein Unterkapitel oder repetiere das ganze Kapitel.</p>
+
+    <div class="flashcard-controls">
+      <select id="cardTopicSelect">
+        <option value="alle">Alle Unterkapitel</option>
+        <option value="4.1">4.1/4.2 Sauerstoffaufnahme</option>
+        <option value="4.3">4.3 Sauerstoffabgabe</option>
+        <option value="4.4">4.4 Sauerstoffaustausch</option>
+        <option value="4.5">4.5 Energie</option>
+        <option value="4.6">4.6 Atome/Bindungen</option>
+        <option value="4.7">4.7 Säuren und Basen</option>
+        <option value="4.8">4.8 Neutralisation</option>
+      </select>
+      <button id="shuffleBtn">Mischen</button>
+      <button id="restartCardsBtn">Neu starten</button>
+    </div>
+
+    <div class="flashcard-wrap">
+      <div class="flashcard-progress" id="cardProgress">Karte 1 von 10</div>
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-inner">
+          <div class="flashcard-front" id="cardFront">Frage</div>
+          <div class="flashcard-back" id="cardBack" style="display:none;"></div>
+        </div>
+      </div>
+      <div class="flashcard-nav">
+        <button class="btn-prev" id="prevCardBtn">&larr; Zurück</button>
+        <button class="btn-dontknow" id="dontknowBtn">Weiss ich nicht</button>
+        <button class="btn-know" id="knowBtn">Weiss ich</button>
+        <button class="btn-next" id="nextCardBtn">Weiter &rarr;</button>
+      </div>
+    </div>
+
+    <div class="flashcard-summary" id="cardSummary" style="display:none;">
+      <h3 style="margin-top:0;">Ergebnis</h3>
+      <p id="cardSummaryText"></p>
+      <button id="restartCardsBtn2" style="padding:10px 16px; border-radius:8px; border:none; background-color:#e8923c; color:#fff; font-weight:bold; cursor:pointer; font-size:14px;">Nochmals starten</button>
+    </div>
+  </div>
+
+  <!-- ===================== TAB: QUIZ ===================== -->
+  <div class="tabcontent" id="quiz">
+    <h2>Quiz</h2>
+
+    <div class="quiz-setup" id="quizSetup">
+      <label for="quizTopicSelect">Welches Thema möchtest du abfragen?</label>
+      <select id="quizTopicSelect">
+        <option value="alle">Ganzes Kapitel (alle Themen)</option>
+        <option value="4.1">4.1/4.2 Sauerstoffaufnahme</option>
+        <option value="4.3">4.3 Sauerstoffabgabe</option>
+        <option value="4.4">4.4 Sauerstoffaustausch</option>
+        <option value="4.5">4.5 Energie von Reaktionen</option>
+        <option value="4.6">4.6 Atome / Bindungen / Teilchenmodell</option>
+        <option value="4.7">4.7 Säuren und Basen</option>
+        <option value="4.8">4.8 Neutralisation</option>
+      </select>
+
+      <label for="quizLevelSelect">Welchen Schwierigkeitsgrad?</label>
+      <select id="quizLevelSelect">
+        <option value="alle">Alle Schwierigkeitsgrade</option>
+        <option value="easy">Leicht</option>
+        <option value="medium">Mittel</option>
+        <option value="hard">Schwierig</option>
+      </select>
+
+      <button id="startQuizBtn">Quiz starten</button>
+    </div>
+
+    <div id="quizArea" style="display:none;"></div>
+
+    <div class="quiz-result" id="quizResult" style="display:none;">
+      <div class="score-ring" id="scoreRing">0%</div>
+      <p id="scoreText"></p>
+      <button id="restartQuizBtn" style="margin-top:14px; padding:12px 18px; border:none; border-radius:8px; background-color:#e8923c; color:#fff; font-weight:bold; cursor:pointer; font-size:14px;">Neues Quiz starten</button>
+    </div>
+  </div>
+
+</main>
+
+<footer>NaTech 8 - Kapitel 4: Chemische Reaktionen erforschen - Lernmaterial zum Repetieren</footer>
+
+<script>
+
+/* ============== NAVIGATION ============== */
+var navButtons = document.querySelectorAll('.navbtn');
+var tabContents = document.querySelectorAll('.tabcontent');
+
+for (var i = 0; i < navButtons.length; i++) {
+  navButtons[i].addEventListener('click', function() {
+    var target = this.getAttribute('data-tab');
+    for (var j = 0; j < navButtons.length; j++) {
+      navButtons[j].className = 'navbtn';
+    }
+    this.className = 'navbtn active';
+    for (var k = 0; k < tabContents.length; k++) {
+      tabContents[k].className = 'tabcontent';
+    }
+    document.getElementById(target).className = 'tabcontent active';
+  });
+}
+
+/* ============== FLASHCARD DATA ============== */
+var flashcards = [
+  // 4.1 / 4.2
+  {topic:"4.1", front:"Was braucht ein Feuer, um zu brennen?", back:"Brennstoff, Sauerstoff und Hitze (Feuerdreieck)."},
+  {topic:"4.1", front:"Was entsteht, wenn ein Stoff Sauerstoff aufnimmt?", back:"Ein Oxid - eine sauerstoffhaltige Verbindung."},
+  {topic:"4.1", front:"Wie löscht man ein Feuer mit Wasser?", back:"Wasser entzieht dem Feuer Hitze (kühlt es ab)."},
+  {topic:"4.1", front:"Wie löscht man ein Feuer mit einem CO2-Löscher?", back:"Der Sauerstoff wird verdrängt, sodass das Feuer keinen Sauerstoff mehr bekommt."},
+  {topic:"4.1", front:"Was sind organische Stoffe?", back:"Stoffe, die Kohlenstoff- und Wasserstoffatome enthalten, z. B. Holz, Wachs, Zucker und alle Lebewesen."},
+  {topic:"4.1", front:"Welche zwei Stoffe entstehen bei der Verbrennung von organischen Stoffen?", back:"Kohlenstoffdioxid und Wasser."},
+  {topic:"4.1", front:"Wie weist man Kohlenstoffdioxid nach?", back:"Mit Kalkwasser - es wird trüb, wenn CO2 hineingeleitet wird."},
+  {topic:"4.1", front:"Wie weist man Wasser nach?", back:"Mit wasserfreiem Kupfersulfat - es wird blau, wenn es mit Wasser in Berührung kommt (von weiss zu blau)."},
+  {topic:"4.1", front:"Was passiert beim Kupferbrief auf der Aussenseite?", back:"Das Kupfer reagiert mit dem Sauerstoff der Luft und bildet eine braunschwarze Schicht aus Kupferoxid."},
+  {topic:"4.1", front:"Warum bleibt das Kupfer im Inneren des Kupferbriefs glänzend?", back:"Im Inneren war fast kein Sauerstoff vorhanden, deshalb konnte das Kupfer dort nicht reagieren."},
+  {topic:"4.1", front:"Welche Edelmetalle brennen nicht?", back:"Zum Beispiel Gold, Silber oder Platin."},
+
+  // 4.3
+  {topic:"4.3", front:"Was bedeutet Elektrolyse?", back:"Eine Verbindung wird mithilfe von elektrischem Strom in ihre Bestandteile zerlegt."},
+  {topic:"4.3", front:"In welche zwei Stoffe wird Wasser bei der Elektrolyse zerlegt?", back:"In Wasserstoff (H2) und Sauerstoff (O2)."},
+  {topic:"4.3", front:"An welchem Pol entsteht bei der Elektrolyse von Wasser der Wasserstoff?", back:"Am Minuspol. Am Pluspol entsteht der Sauerstoff."},
+  {topic:"4.3", front:"In welchem Mengenverhältnis entstehen Wasserstoff und Sauerstoff bei der Elektrolyse?", back:"Doppelt so viel Wasserstoff wie Sauerstoff (2 H2 : 1 O2)."},
+  {topic:"4.3", front:"Wie funktioniert die Glimmspanprobe und was weist sie nach?", back:"Ein glimmender Holzspan glimmt in reinem Sauerstoff hell auf (positive Probe). Sie weist Sauerstoff nach."},
+  {topic:"4.3", front:"Wie funktioniert die Knallgasprobe und was weist sie nach?", back:"Reiner Wasserstoff verbrennt mit leisem Ploppen, ein Wasserstoff-Luft-Gemisch (Knallgas) mit lautem Pfeifen. Sie weist Wasserstoff nach."},
+  {topic:"4.3", front:"Was entsteht, wenn man Silberoxid erhitzt?", back:"Silbrig glänzendes, leitfähiges Silber und gasförmiger Sauerstoff."},
+  {topic:"4.3", front:"Wie lautet die Reaktionsgleichung für die Elektrolyse von Wasser?", back:"2 H2O &rarr; 2 H2 + O2"},
+  {topic:"4.3", front:"Was zeigt der Reaktionspfeil in einer Reaktionsgleichung an?", back:"Er zeigt von den Ausgangsstoffen zu den Produkten und bedeutet 'wird umgewandelt in'."},
+  {topic:"4.3", front:"Welche Regel gilt für die Anzahl Atome in einer Reaktionsgleichung?", back:"Links und rechts des Reaktionspfeils müssen genau gleich viele Atome jeder Sorte stehen."},
+
+  // 4.4
+  {topic:"4.4", front:"Was ist eine Sauerstofftauschreaktion?", back:"Ein Oxid gibt Sauerstoff ab, und gleichzeitig nimmt ein anderer Stoff diesen Sauerstoff auf."},
+  {topic:"4.4", front:"Was ist ein Reduktionsmittel?", back:"Ein Stoff, der einem anderen Stoff (einem Oxid) den Sauerstoff wegnimmt."},
+  {topic:"4.4", front:"Aus welchen zwei Stoffen besteht eine Thermit-Mischung?", back:"Aus Eisenoxid und Aluminium."},
+  {topic:"4.4", front:"Wie lautet die Reaktionsgleichung der Thermit-Reaktion (in Worten)?", back:"Eisenoxid + Aluminium &rarr; Eisen + Aluminiumoxid"},
+  {topic:"4.4", front:"Warum nimmt bei der Thermit-Reaktion Aluminium dem Eisenoxid den Sauerstoff weg?", back:"Aluminium hat stärkere Bindungskräfte zum Sauerstoff als Eisen."},
+  {topic:"4.4", front:"Wofür wird die Thermit-Reaktion in der Praxis genutzt?", back:"Zum Schweissen von Eisenbahnschienen, weil so schnell flüssiges Eisen entsteht."},
+  {topic:"4.4", front:"Was entsteht, wenn man Kupferoxid mit Kohlenstoff erhitzt?", back:"Kupfer und Kohlenstoffdioxid (Kohlenstoff ist das Reduktionsmittel)."},
+  {topic:"4.4", front:"Wo kommen edle Metalle wie Gold in der Natur vor?", back:"In elementarer (reiner) Form."},
+  {topic:"4.4", front:"Wo kommen unedle Metalle in der Natur vor?", back:"Nur in Oxiden und anderen Verbindungen (in Erzen)."},
+  {topic:"4.4", front:"Was bedeutet das GHS-Symbol 'brandfördernd'?", back:"Aus dem Stoff kann Sauerstoff einfach abgespalten werden - Brandgefahr."},
+
+  // 4.5
+  {topic:"4.5", front:"Was ist die Aktivierungsenergie?", back:"Die Energie, die zugeführt werden muss, damit eine chemische Reaktion startet."},
+  {topic:"4.5", front:"Was ist eine exotherme Reaktion?", back:"Eine Reaktion, bei der Energie frei wird (abgegeben wird). Die Produkte haben weniger Energie als die Ausgangsstoffe."},
+  {topic:"4.5", front:"Was ist eine endotherme Reaktion?", back:"Eine Reaktion, bei der dauernd Energie zugeführt werden muss, damit sie abläuft. Die Produkte haben mehr Energie als die Ausgangsstoffe."},
+  {topic:"4.5", front:"Was macht ein Katalysator?", back:"Er senkt die Aktivierungsenergie einer Reaktion, ohne dabei selbst verbraucht zu werden."},
+  {topic:"4.5", front:"Ist die Elektrolyse von Wasser exotherm oder endotherm?", back:"Endotherm - es muss ständig elektrische Energie zugeführt werden."},
+  {topic:"4.5", front:"Ist die Thermit-Reaktion exotherm oder endotherm?", back:"Exotherm - sie setzt sehr viel Wärme und Licht (Strahlungsenergie) frei."},
+  {topic:"4.5", front:"Was zeigt die x-Achse in einem Energiediagramm?", back:"Die Zeit."},
+  {topic:"4.5", front:"Was zeigt die y-Achse in einem Energiediagramm?", back:"Die Energiemenge der beteiligten Stoffe."},
+  {topic:"4.5", front:"Welche Reaktion läuft beim Erhitzen von Würfelzucker ohne Asche ab?", back:"Die Karamellisierung von Zucker (endotherm)."},
+  {topic:"4.5", front:"Welche Reaktion läuft beim Erhitzen von Würfelzucker mit Asche ab?", back:"Die Verbrennung von Zucker (exotherm) - die Asche wirkt als Katalysator."},
+
+  // 4.6
+  {topic:"4.6", front:"Aus welchen Teilchen besteht ein Atom?", back:"Aus dem Atomkern (mit Protonen) und Elektronen, die sich um den Kern bewegen."},
+  {topic:"4.6", front:"Wie sind Protonen und Elektronen geladen?", back:"Protonen sind positiv geladen, Elektronen sind negativ geladen."},
+  {topic:"4.6", front:"Warum gehen Edelgase keine chemischen Reaktionen ein?", back:"Ihre Atome nehmen keine Elektronen auf und geben keine ab."},
+  {topic:"4.6", front:"Wie entsteht ein Kation?", back:"Ein Metall-Atom gibt ein oder mehrere Elektronen ab und wird dadurch positiv geladen."},
+  {topic:"4.6", front:"Wie entsteht ein Anion?", back:"Ein Nichtmetall-Atom nimmt ein oder mehrere Elektronen auf und wird dadurch negativ geladen."},
+  {topic:"4.6", front:"Wie entsteht ein Salz?", back:"Metall-Atome geben Elektronen ab (Kationen), Nichtmetall-Atome nehmen sie auf (Anionen). Die entgegengesetzt geladenen Ionen bilden ein Gitter."},
+  {topic:"4.6", front:"Wie entsteht ein Metallgitter?", back:"Treffen nur Metall-Atome aufeinander, geben sie Elektronen ab und bilden Kationen. Die frei beweglichen Elektronen halten das Gitter zusammen."},
+  {topic:"4.6", front:"Wie entsteht ein Molekül?", back:"Treffen nur Nichtmetall-Atome aufeinander, teilen sie sich gemeinsame Elektronen, statt Ionen zu bilden."},
+  {topic:"4.6", front:"Was bedeutet 'polares Molekül'?", back:"Ein Molekül mit leicht positiv und leicht negativ geladenen Bereichen (z. B. Wasser: O leicht negativ, H leicht positiv)."},
+  {topic:"4.6", front:"Warum haben Salze und Metalle hohe Schmelzpunkte?", back:"Weil die Kräfte im Gitter zwischen den Ionen sehr gross sind."},
+  {topic:"4.6", front:"Warum leiten Metalle immer den elektrischen Strom?", back:"Weil ihre Elektronen frei beweglich sind."},
+  {topic:"4.6", front:"Wann leiten Salze den elektrischen Strom?", back:"Nur wenn sie geschmolzen oder in Wasser gelöst sind - dann können sich die Ionen bewegen."},
+  {topic:"4.6", front:"Warum sind Salze spröde?", back:"Weil sich beim Verschieben gleich geladene Ionen nebeneinander befinden, die sich abstossen, sodass das Gitter zerbricht."},
+  {topic:"4.6", front:"Warum sind Metalle verformbar?", back:"Die Elektronen passen sich den verschobenen Kationen an, das Gitter bleibt erhalten."},
+  {topic:"4.6", front:"Wie löst sich Kochsalz in Wasser?", back:"Die leicht positiven H-Atome der Wassermoleküle lagern sich an Cl--Ionen an, die leicht negativen O-Atome an Na+-Ionen. So lösen sich Ionen aus dem Gitter."},
+
+  // 4.7
+  {topic:"4.7", front:"Was entsteht, wenn ein Nichtmetalloxid in Wasser gelöst wird?", back:"Eine saure Lösung."},
+  {topic:"4.7", front:"Was entsteht, wenn ein Metalloxid in Wasser gelöst wird?", back:"Eine basische Lösung."},
+  {topic:"4.7", front:"Wie definierte Brønsted eine Säure?", back:"Eine Säure ist ein Stoff, der Wasserstoff-Ionen (H+) abgeben kann."},
+  {topic:"4.7", front:"Wie definierte Brønsted eine Base?", back:"Eine Base ist ein Stoff, der Wasserstoff-Ionen (H+) aufnehmen kann."},
+  {topic:"4.7", front:"Was entsteht, wenn eine Säure ein H+-Ion an Wasser abgibt?", back:"Ein H3O+-Ion."},
+  {topic:"4.7", front:"Was entsteht, wenn eine Base ein H+-Ion von Wasser aufnimmt?", back:"Ein OH--Ion."},
+  {topic:"4.7", front:"Welcher pH-Wert zeigt eine neutrale Lösung an?", back:"pH = 7."},
+  {topic:"4.7", front:"Was bedeutet ein pH-Wert kleiner als 7?", back:"Die Lösung ist sauer."},
+  {topic:"4.7", front:"Was bedeutet ein pH-Wert grösser als 7?", back:"Die Lösung ist basisch."},
+  {topic:"4.7", front:"Wie heisst die Formel für Salzsäure?", back:"HCl"},
+  {topic:"4.7", front:"Wie heisst die Formel für Natronlauge?", back:"NaOH (Natriumhydroxid)"},
+  {topic:"4.7", front:"Was zeigt ein Indikator an?", back:"Mit seiner Farbe zeigt er an, ob eine Lösung sauer, neutral oder basisch ist."},
+  {topic:"4.7", front:"Nenne zwei typische Eigenschaften von sauren Lösungen.", back:"Sie lösen Kalk und unedle Metalle, und sie verursachen Farbveränderungen bei Indikatoren."},
+  {topic:"4.7", front:"Wofür werden basische Lösungen häufig verwendet?", back:"Zur Reinigung, z. B. als Waschmittel oder Putzmittel."},
+
+  // 4.8
+  {topic:"4.8", front:"Was entsteht bei einer Neutralisation?", back:"Wasser und ein Salz."},
+  {topic:"4.8", front:"Wie lautet die Wortgleichung der Neutralisation allgemein?", back:"Säure + Base &rarr; Salz + Wasser"},
+  {topic:"4.8", front:"Was passiert mit den H3O+- und OH--Ionen bei der Neutralisation?", back:"Das H3O+-Ion gibt ein H+-Ion an das OH--Ion ab, sodass zwei Wassermoleküle entstehen."},
+  {topic:"4.8", front:"Welches Salz entsteht beim Eindampfen der neutralisierten Lösung aus Salzsäure und Natronlauge?", back:"Kochsalz (NaCl) - aus den Cl--Ionen und Na+-Ionen."},
+  {topic:"4.8", front:"Was ist ein Säure-Anion?", back:"Ein negatives Ion, das aus der Säure stammt (z. B. Cl- aus HCl) und nach der Neutralisation gelöst bleibt."},
+  {topic:"4.8", front:"Was passiert, wenn man Natriumhydrogencarbonat (Natron) mit Zitronensäure zusammenbringt?", back:"Es findet eine Neutralisation statt, dabei entsteht Kohlensäure, die zu Kohlenstoffdioxid und Wasser zerfällt - es entstehen Blasen."}
+];
+
+var currentDeck = [];
+var currentCardIndex = 0;
+var knownCount = 0;
+var unknownCount = 0;
+var sessionAnswered = [];
+
+function shuffleArray(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i];
+    a[i] = a[j];
+    a[j] = tmp;
+  }
+  return a;
+}
+
+var topicLabels = {
+  "4.1": "4.1/4.2 Sauerstoffaufnahme",
+  "4.3": "4.3 Sauerstoffabgabe",
+  "4.4": "4.4 Sauerstoffaustausch",
+  "4.5": "4.5 Energie",
+  "4.6": "4.6 Atome/Bindungen",
+  "4.7": "4.7 Säuren und Basen",
+  "4.8": "4.8 Neutralisation"
+};
+
+function loadDeck() {
+  var sel = document.getElementById('cardTopicSelect').value;
+  if (sel === 'alle') {
+    currentDeck = flashcards.slice();
+  } else {
+    currentDeck = [];
+    for (var i = 0; i < flashcards.length; i++) {
+      if (flashcards[i].topic === sel) currentDeck.push(flashcards[i]);
+    }
+  }
+  currentCardIndex = 0;
+  knownCount = 0;
+  unknownCount = 0;
+  sessionAnswered = [];
+  document.getElementById('cardSummary').style.display = 'none';
+  document.querySelector('.flashcard-wrap .flashcard').style.display = 'flex';
+  document.querySelector('.flashcard-nav').style.display = 'flex';
+  document.getElementById('cardProgress').style.display = 'block';
+  showCard();
+}
+
+function showCard() {
+  if (currentDeck.length === 0) return;
+  var card = currentDeck[currentCardIndex];
+  document.getElementById('cardFront').textContent = card.front;
+  document.getElementById('cardFront').style.display = 'block';
+  var backEl = document.getElementById('cardBack');
+  backEl.style.display = 'none';
+  backEl.innerHTML = '<span class="term">Antwort:</span>' + card.back;
+  document.getElementById('cardProgress').textContent = 'Karte ' + (currentCardIndex + 1) + ' von ' + currentDeck.length;
+}
+
+document.getElementById('flashcard').addEventListener('click', function() {
+  var front = document.getElementById('cardFront');
+  var back = document.getElementById('cardBack');
+  if (back.style.display === 'none') {
+    front.style.display = 'none';
+    back.style.display = 'block';
+  } else {
+    front.style.display = 'block';
+    back.style.display = 'none';
+  }
+});
+
+document.getElementById('nextCardBtn').addEventListener('click', function() {
+  if (currentCardIndex < currentDeck.length - 1) {
+    currentCardIndex++;
+    showCard();
+  }
+});
+
+document.getElementById('prevCardBtn').addEventListener('click', function() {
+  if (currentCardIndex > 0) {
+    currentCardIndex--;
+    showCard();
+  }
+});
+
+function markAndAdvance(known) {
+  if (known) { knownCount++; } else { unknownCount++; }
+  if (currentCardIndex < currentDeck.length - 1) {
+    currentCardIndex++;
+    showCard();
+  } else {
+    // show summary
+    document.querySelector('.flashcard-wrap .flashcard').style.display = 'none';
+    document.querySelector('.flashcard-nav').style.display = 'none';
+    document.getElementById('cardProgress').style.display = 'none';
+    document.getElementById('cardSummary').style.display = 'block';
+    var total = knownCount + unknownCount;
+    document.getElementById('cardSummaryText').textContent = 'Du hast ' + knownCount + ' von ' + total + ' Karten gewusst. Wiederhole die anderen Karten noch einmal!';
+  }
+}
+
+document.getElementById('knowBtn').addEventListener('click', function() { markAndAdvance(true); });
+document.getElementById('dontknowBtn').addEventListener('click', function() { markAndAdvance(false); });
+
+document.getElementById('shuffleBtn').addEventListener('click', function() {
+  currentDeck = shuffleArray(currentDeck);
+  currentCardIndex = 0;
+  showCard();
+});
+
+document.getElementById('restartCardsBtn').addEventListener('click', loadDeck);
+document.getElementById('restartCardsBtn2').addEventListener('click', loadDeck);
+document.getElementById('cardTopicSelect').addEventListener('change', loadDeck);
+
+loadDeck();
+
+
+/* ============== QUIZ DATA ============== */
+var quizQuestions = [
+  // 4.1 / 4.2
+  {topic:"4.1", level:"easy", q:"Was braucht ein Feuer zum Brennen?", options:["Nur Brennstoff","Brennstoff, Sauerstoff und Hitze","Nur Wasser und Hitze","Nur Sauerstoff"], correct:1, explanation:"Ein Feuer braucht alle drei Teile des Feuerdreiecks: Brennstoff, Sauerstoff und Hitze."},
+  {topic:"4.1", level:"easy", q:"Wie heisst eine sauerstoffhaltige Verbindung, die bei einer Sauerstoffreaktion entsteht?", options:["Säure","Salz","Oxid","Lauge"], correct:2, explanation:"Wenn ein Stoff Sauerstoff aufnimmt, entsteht ein Oxid."},
+  {topic:"4.1", level:"easy", q:"Welche zwei Stoffe entstehen bei der Verbrennung von organischen Stoffen?", options:["Wasserstoff und Sauerstoff","Kohlenstoffdioxid und Wasser","Salz und Wasser","Kohle und Asche"], correct:1, explanation:"Organische Stoffe enthalten Kohlenstoff und Wasserstoff. Bei der Verbrennung entstehen Kohlenstoffdioxid und Wasser."},
+  {topic:"4.1", level:"medium", q:"Wie weist man Kohlenstoffdioxid nach?", options:["Mit Kalkwasser, das trüb wird","Mit der Knallgasprobe","Mit einem Magneten","Mit Universalindikator"], correct:0, explanation:"Kalkwasser wird trüb, wenn Kohlenstoffdioxid hineingeleitet wird."},
+  {topic:"4.1", level:"medium", q:"Warum bleibt das Kupfer im Innern des Kupferbriefs glänzend, während die Aussenseite braunschwarz wird?", options:["Im Inneren ist es kälter","Im Inneren war fast kein Sauerstoff vorhanden","Das Kupfer im Inneren ist ein anderes Metall","Die Aussenseite war nass"], correct:1, explanation:"Ohne Sauerstoff kann das Kupfer nicht mit Sauerstoff reagieren und bleibt deshalb glänzend."},
+  {topic:"4.1", level:"medium", q:"Wie löscht ein CO2-Feuerlöscher ein Feuer?", options:["Er kühlt den Brennstoff ab","Er verdrängt den Sauerstoff","Er entfernt den Brennstoff","Er macht den Brennstoff nass"], correct:1, explanation:"Kohlenstoffdioxid ist schwerer als Luft und verdrängt den Sauerstoff vom Feuer."},
+  {topic:"4.1", level:"hard", q:"Wasserfreies Kupfersulfat ist weiss. Was zeigt es an, wenn es bei einem Verbrennungsversuch blau wird?", options:["Es wurde Sauerstoff freigesetzt","Es ist Wasser entstanden","Es ist Kohlenstoffdioxid entstanden","Das Kupfersulfat hat sich zersetzt"], correct:1, explanation:"Wasserfreies Kupfersulfat wird blau, wenn es mit Wasser in Berührung kommt - das beweist, dass bei der Verbrennung Wasser entstanden ist."},
+  {topic:"4.1", level:"hard", q:"Warum erstickt ein Teelicht, wenn es Luft hineingeblasen wird, obwohl Sauerstoff zugeführt wird?", options:["Es wird zu viel Sauerstoff zugeführt, das verdrängt die Flamme","Die zugeführte Luft kühlt die Flamme zu stark ab, sodass die nötige Hitze fehlt","Sauerstoff löscht Flammen immer","Es entsteht zu viel Kohlenstoffdioxid"], correct:1, explanation:"Durch das Blasen wird die Wärme von der Flamme weggetragen (Abkühlung), sodass dem Feuerdreieck die nötige Hitze fehlt."},
+
+  // 4.3
+  {topic:"4.3", level:"easy", q:"Was bedeutet Elektrolyse?", options:["Verbrennen eines Stoffes","Zerlegen einer Verbindung mit elektrischem Strom","Erhitzen eines Metalls","Lösen eines Salzes in Wasser"], correct:1, explanation:"Bei der Elektrolyse wird eine Verbindung mithilfe von elektrischem Strom in ihre Bestandteile zerlegt."},
+  {topic:"4.3", level:"easy", q:"In welche zwei Stoffe wird Wasser bei der Elektrolyse zerlegt?", options:["Wasserstoff und Sauerstoff","Kohlenstoff und Sauerstoff","Natrium und Chlor","Wasserstoff und Stickstoff"], correct:0, explanation:"Wasser (H2O) besteht aus Wasserstoff (H) und Sauerstoff (O)."},
+  {topic:"4.3", level:"easy", q:"Welche Probe weist Sauerstoff nach?", options:["Knallgasprobe","Glimmspanprobe","Kalkwasserprobe","pH-Probe"], correct:1, explanation:"Bei der Glimmspanprobe glimmt ein glimmender Span in reinem Sauerstoff hell auf."},
+  {topic:"4.3", level:"medium", q:"An welchem Pol entsteht bei der Elektrolyse von Wasser der Wasserstoff?", options:["Am Pluspol","Am Minuspol","An beiden Polen gleich viel","Es entsteht kein Wasserstoff"], correct:1, explanation:"Wasserstoff entsteht am Minuspol, Sauerstoff am Pluspol - und zwar doppelt so viel Wasserstoff wie Sauerstoff."},
+  {topic:"4.3", level:"medium", q:"Welche Reaktionsgleichung beschreibt die Elektrolyse von Wasser korrekt?", options:["H2O &rarr; H2 + O2","2 H2O &rarr; 2 H2 + O2","H2O &rarr; 2 H2 + O2","2 H2O &rarr; H2 + 2 O2"], correct:1, explanation:"2 H2O &rarr; 2 H2 + O2 - links und rechts stehen je 4 H-Atome und 2 O-Atome."},
+  {topic:"4.3", level:"medium", q:"Was entsteht, wenn man Silberoxid (Ag2O) stark erhitzt?", options:["Silber und Sauerstoff","Silber und Wasser","Silberchlorid und Sauerstoff","Nur Sauerstoff"], correct:0, explanation:"Beim Erhitzen von Silberoxid spaltet sich Sauerstoff ab, es bleibt glänzendes Silber zurück."},
+  {topic:"4.3", level:"hard", q:"Welche Beobachtung zeigt eine positive Knallgasprobe an?", options:["Ein glimmender Span glimmt heller auf","Ein lautes, pfeifendes Geräusch beim Verbrennen","Eine Trübung des Kalkwassers","Eine Farbveränderung des Indikators"], correct:1, explanation:"Ein lautes, pfeifendes Geräusch zeigt an, dass im Reagenzglas Knallgas (Wasserstoff-Luft-Gemisch) war."},
+  {topic:"4.3", level:"hard", q:"Warum müssen in einer Reaktionsgleichung links und rechts gleich viele Atome jeder Sorte stehen?", options:["Damit die Formel kürzer wird","Weil bei einer chemischen Reaktion keine Atome verschwinden oder neu entstehen","Weil sonst die Reaktion zu schnell abläuft","Das ist nur eine Konvention ohne Bedeutung"], correct:1, explanation:"Bei chemischen Reaktionen bleiben alle Atome erhalten, sie werden nur neu angeordnet - daher muss die Anzahl jeder Atomsorte links und rechts gleich sein."},
+
+  // 4.4
+  {topic:"4.4", level:"easy", q:"Was ist ein Reduktionsmittel?", options:["Ein Stoff, der Sauerstoff abgibt","Ein Stoff, der einem Oxid Sauerstoff wegnimmt","Ein Stoff, der nie reagiert","Ein Stoff, der nur in Wasser vorkommt"], correct:1, explanation:"Ein Reduktionsmittel nimmt einem Oxid den Sauerstoff weg."},
+  {topic:"4.4", level:"easy", q:"Was ist eine Sauerstofftauschreaktion?", options:["Ein Stoff verbrennt komplett","Ein Oxid gibt Sauerstoff ab und ein anderer Stoff nimmt ihn auf","Wasser wird elektrolysiert","Ein Salz löst sich in Wasser"], correct:1, explanation:"Bei einer Sauerstofftauschreaktion wechselt der Sauerstoff von einem Stoff zu einem anderen."},
+  {topic:"4.4", level:"easy", q:"Aus welchen Stoffen besteht eine Thermit-Mischung?", options:["Eisenoxid und Aluminium","Kupfer und Sauerstoff","Kohlenstoff und Wasser","Silberoxid und Kohlenstoff"], correct:0, explanation:"Eine Thermit-Mischung besteht aus Eisenoxid und Aluminium."},
+  {topic:"4.4", level:"medium", q:"Warum kann Aluminium bei der Thermit-Reaktion dem Eisenoxid den Sauerstoff wegnehmen?", options:["Aluminium ist leichter als Eisen","Aluminium hat stärkere Bindungskräfte zum Sauerstoff als Eisen","Aluminium ist ein Edelmetall","Aluminium ist magnetisch"], correct:1, explanation:"Aluminium bindet Sauerstoff stärker als Eisen, deshalb wird Eisenoxid zu Eisen und Aluminium zu Aluminiumoxid."},
+  {topic:"4.4", level:"medium", q:"Was entsteht, wenn Kupferoxid mit Kohlenstoff erhitzt wird?", options:["Kupfer und Kohlenstoffdioxid","Kupferoxid und Kohle","Kupfer und Sauerstoff","Kohlenstoffmonoxid und Silber"], correct:0, explanation:"Kohlenstoff nimmt dem Kupferoxid den Sauerstoff weg, es entstehen Kupfer und Kohlenstoffdioxid."},
+  {topic:"4.4", level:"medium", q:"Warum kommen unedle Metalle in der Natur nur als Oxide vor?", options:["Weil sie zu schwer sind","Weil sie sich leicht mit Sauerstoff verbinden","Weil sie nicht in der Erdkruste vorkommen","Weil sie radioaktiv sind"], correct:1, explanation:"Unedle Metalle reagieren mit Sauerstoff und kommen deshalb nur gebunden in Oxiden vor, nicht elementar."},
+  {topic:"4.4", level:"hard", q:"Warum konnten Menschen in der Bronzezeit Kupfer, aber erst viel später Aluminium nutzen?", options:["Aluminium ist seltener als Kupfer","Bei Aluminiumoxid lässt sich der Sauerstoff viel schwerer abspalten als bei Kupferoxid","Aluminium ist giftig","Kupfer kommt nur in Europa vor"], correct:1, explanation:"Je schwerer sich Sauerstoff von einem Metalloxid abspalten lässt, desto höhere technische Mittel braucht man zur Metallgewinnung - bei Aluminium war das erst im 19./20. Jahrhundert möglich."},
+  {topic:"4.4", level:"hard", q:"Was bedeutet das GHS-Symbol 'explosionsgefährlich' im Zusammenhang mit Sauerstoffreaktionen?", options:["Der Stoff ist radioaktiv","Ein Gemisch aus einem sauerstoffabspaltenden und einem sauerstoffanziehenden Stoff kann explodieren","Der Stoff ist immer flüssig","Der Stoff reagiert nie"], correct:1, explanation:"Wenn ein Stoff leicht Sauerstoff abgibt und ein anderer Stoff diesen sofort aufnimmt, kann die Reaktion explosionsartig ablaufen."},
+
+  // 4.5
+  {topic:"4.5", level:"easy", q:"Was ist die Aktivierungsenergie?", options:["Die Energie, die bei einer Reaktion frei wird","Die Energie, die zugeführt werden muss, damit eine Reaktion startet","Die Energie eines Katalysators","Die Energie der Produkte"], correct:1, explanation:"Die Aktivierungsenergie bringt die Ausgangsstoffe in den reaktionsbereiten Zustand."},
+  {topic:"4.5", level:"easy", q:"Was passiert bei einer exothermen Reaktion?", options:["Es wird Energie frei","Es wird dauernd Energie benötigt","Es passiert nichts","Es entsteht kein neuer Stoff"], correct:0, explanation:"Bei einer exothermen Reaktion wird Energie (z. B. Wärme) abgegeben."},
+  {topic:"4.5", level:"easy", q:"Was macht ein Katalysator?", options:["Er erhöht die Aktivierungsenergie","Er senkt die Aktivierungsenergie","Er wird bei der Reaktion verbraucht","Er stoppt die Reaktion"], correct:1, explanation:"Ein Katalysator senkt die Aktivierungsenergie und wird dabei nicht verbraucht."},
+  {topic:"4.5", level:"medium", q:"Welche der folgenden Reaktionen ist endotherm?", options:["Thermit-Reaktion","Verbrennung von Holz","Elektrolyse von Wasser","Rosten von Eisen"], correct:2, explanation:"Bei der Elektrolyse von Wasser muss ständig elektrische Energie zugeführt werden - das ist endotherm."},
+  {topic:"4.5", level:"medium", q:"Was zeigt die y-Achse in einem Energiediagramm?", options:["Die Zeit","Die Temperatur","Die Energiemenge der beteiligten Stoffe","Die Masse der Stoffe"], correct:2, explanation:"Die y-Achse zeigt die Energiemenge, die x-Achse die Zeit."},
+  {topic:"4.5", level:"hard", q:"Beim Erhitzen von Würfelzucker ohne Asche entsteht Karamell und Kohle - bei welcher Art von Reaktion?", options:["Exotherm","Endotherm","Neutralisation","Elektrolyse"], correct:1, explanation:"Die Karamellisierung von Zucker ist endotherm - es muss dauernd Hitze zugeführt werden."},
+  {topic:"4.5", level:"hard", q:"Warum läuft bei Würfelzucker mit Asche die Verbrennung (statt der Karamellisierung) ab?", options:["Die Asche kühlt den Zucker ab","Die Asche wirkt als Katalysator und senkt die Aktivierungsenergie für die Verbrennung","Die Asche enthält Sauerstoff","Die Asche verändert die Masse des Zuckers"], correct:1, explanation:"Stoffe aus der Asche wirken als Katalysator für die Verbrennungsreaktion, sodass diese mit weniger Energie ablaufen kann."},
+
+  // 4.6
+  {topic:"4.6", level:"easy", q:"Woraus besteht ein Atom?", options:["Nur aus Elektronen","Aus Atomkern (mit Protonen) und Elektronen","Nur aus Protonen","Aus Molekülen"], correct:1, explanation:"Ein Atom besteht aus dem Atomkern mit Protonen und den Elektronen, die sich darum bewegen."},
+  {topic:"4.6", level:"easy", q:"Wie sind Elektronen geladen?", options:["Positiv","Negativ","Neutral","Wechselnd"], correct:1, explanation:"Elektronen sind negativ geladen, Protonen positiv."},
+  {topic:"4.6", level:"easy", q:"Was ist ein Kation?", options:["Ein negativ geladenes Atom","Ein positiv geladenes Atom","Ein neutrales Atom","Ein Molekül"], correct:1, explanation:"Ein Kation ist ein positiv geladenes Atom (entsteht, wenn ein Metall-Atom Elektronen abgibt)."},
+  {topic:"4.6", level:"medium", q:"Wie entsteht ein Salz?", options:["Metall-Atome und Nichtmetall-Atome bilden durch Ionenanziehung ein Gitter","Zwei Nichtmetall-Atome teilen sich Elektronen","Zwei Metall-Atome verschmelzen","Ein Atom verliert seinen Kern"], correct:0, explanation:"Salze entstehen aus Kationen (Metalle) und Anionen (Nichtmetalle), die sich durch ihre Ladung anziehen und ein Gitter bilden."},
+  {topic:"4.6", level:"medium", q:"Warum sind Metalle verformbar?", options:["Weil sie sehr leicht sind","Weil sich die Elektronen den verschobenen Kationen anpassen und das Gitter erhalten bleibt","Weil sie keine Ionen enthalten","Weil sie immer flüssig sind"], correct:1, explanation:"Beim Verformen passen sich die frei beweglichen Elektronen an, das Metallgitter bleibt zusammen."},
+  {topic:"4.6", level:"medium", q:"Warum leiten feste Salze den elektrischen Strom nicht?", options:["Sie enthalten keine geladenen Teilchen","Die Ionen sind fest im Gitter eingebunden und können sich nicht bewegen","Salze sind immer Isolatoren, egal in welchem Zustand","Salze enthalten keine Elektronen"], correct:1, explanation:"Im festen Gitter sind die Ionen fest eingebunden. Erst geschmolzen oder gelöst können sie sich bewegen und Strom leiten."},
+  {topic:"4.6", level:"hard", q:"Warum ist ein Wasser-Molekül polar?", options:["Weil es aus drei Atomen besteht","Weil das Sauerstoff-Atom die gemeinsamen Elektronen stärker anzieht als die Wasserstoff-Atome","Weil Wasser flüssig ist","Weil Wasser ein Salz ist"], correct:1, explanation:"Das Sauerstoff-Atom zieht die Elektronen stärker an sich, wird dadurch leicht negativ, während die Wasserstoff-Atome leicht positiv werden."},
+  {topic:"4.6", level:"hard", q:"Warum sind Salze spröde, aber Metalle verformbar?", options:["Salze haben keine Ionen, Metalle schon","Bei Salzen rutschen gleich geladene Ionen aneinander und stossen sich ab, bei Metallen passen sich die Elektronen an","Salze sind immer schwerer als Metalle","Metalle haben keinen Schmelzpunkt"], correct:1, explanation:"Bei Druck auf ein Salzgitter geraten gleich geladene Ionen nebeneinander und stossen sich ab, das Gitter zerbricht. Bei Metallen passen sich die Elektronen an und das Gitter bleibt erhalten."},
+
+  // 4.7
+  {topic:"4.7", level:"easy", q:"Was entsteht, wenn ein Metalloxid in Wasser gelöst wird?", options:["Eine saure Lösung","Eine basische Lösung","Reines Wasser","Ein Edelgas"], correct:1, explanation:"Metalloxide bilden in Wasser basische Lösungen, Nichtmetalloxide bilden saure Lösungen."},
+  {topic:"4.7", level:"easy", q:"Welcher pH-Wert zeigt eine neutrale Lösung an?", options:["0","7","14","100"], correct:1, explanation:"pH = 7 bedeutet neutral. Werte darunter sind sauer, darüber basisch."},
+  {topic:"4.7", level:"easy", q:"Wie heisst die Formel von Salzsäure?", options:["NaOH","H2SO4","HCl","NaCl"], correct:2, explanation:"Salzsäure hat die Formel HCl."},
+  {topic:"4.7", level:"medium", q:"Wie definierte Brønsted eine Säure?", options:["Ein Stoff, der Wasserstoff-Ionen abgeben kann","Ein Stoff, der immer ätzend ist","Ein Stoff, der Sauerstoff enthält","Ein Stoff mit pH-Wert über 7"], correct:0, explanation:"Nach Brønsted sind Säuren Stoffe, die H+-Ionen abgeben können."},
+  {topic:"4.7", level:"medium", q:"Was entsteht, wenn eine Säure ein H+-Ion an ein Wassermolekül abgibt?", options:["Ein OH--Ion","Ein H3O+-Ion","Ein Na+-Ion","Ein Sauerstoffmolekül"], correct:1, explanation:"Das H+-Ion verbindet sich mit dem Wassermolekül zu einem H3O+-Ion."},
+  {topic:"4.7", level:"medium", q:"Was zeigt ein Indikator an?", options:["Die Temperatur einer Lösung","Mit seiner Farbe, ob eine Lösung sauer, neutral oder basisch ist","Die Masse eines Stoffes","Ob ein Stoff brennbar ist"], correct:1, explanation:"Indikatoren sind Farbstoffe, die durch Farbveränderung den pH-Wert anzeigen."},
+  {topic:"4.7", level:"hard", q:"Eine Lösung hat pH 4, eine andere pH 6. Welche Aussage ist richtig?", options:["Beide Lösungen sind gleich sauer","Die Lösung mit pH 4 ist saurer und hat mehr H3O+-Ionen pro Liter","Die Lösung mit pH 6 ist saurer","pH-Werte sagen nichts über die Säurestärke aus"], correct:1, explanation:"Je kleiner der pH-Wert, desto mehr H3O+-Ionen sind enthalten, desto saurer ist die Lösung."},
+  {topic:"4.7", level:"hard", q:"Warum entsteht beim Verbrennen von Schwefel und Lösen des Produkts in Wasser eine saure Lösung?", options:["Schwefel ist ein Metall und bildet ein basisches Oxid","Schwefel ist ein Nichtmetall, beim Verbrennen entsteht ein Nichtmetalloxid (Schwefeldioxid), das in Wasser eine saure Lösung bildet","Schwefel reagiert nicht mit Sauerstoff","Schwefel bildet immer ein Salz"], correct:1, explanation:"Schwefel ist ein Nichtmetall. Sein Oxid (Schwefeldioxid) bildet beim Lösen in Wasser eine saure Lösung."},
+
+  // 4.8
+  {topic:"4.8", level:"easy", q:"Was entsteht bei einer Neutralisation?", options:["Eine Säure und eine Base","Wasser und ein Salz","Nur Wasser","Nur ein Gas"], correct:1, explanation:"Bei der Neutralisation einer Säure mit einer Base entstehen Wasser und ein Salz."},
+  {topic:"4.8", level:"easy", q:"Wie lautet die allgemeine Wortgleichung der Neutralisation?", options:["Salz + Wasser &rarr; Säure + Base","Säure + Base &rarr; Salz + Wasser","Säure + Wasser &rarr; Base + Salz","Base + Salz &rarr; Säure + Wasser"], correct:1, explanation:"Säure + Base &rarr; Salz + Wasser ist die allgemeine Reaktionsgleichung der Neutralisation."},
+  {topic:"4.8", level:"medium", q:"Welches Salz entsteht beim Eindampfen der neutralisierten Lösung aus Salzsäure und Natronlauge?", options:["Natriumsulfat","Kochsalz (NaCl)","Kaliumchlorid","Calciumcarbonat"], correct:1, explanation:"Aus den Cl--Ionen (aus HCl) und den Na+-Ionen (aus NaOH) entsteht Kochsalz (NaCl)."},
+  {topic:"4.8", level:"medium", q:"Was ist ein Säure-Anion?", options:["Ein Ion, das aus der Base stammt","Ein negatives Ion, das aus der Säure stammt und nach der Neutralisation gelöst bleibt","Ein neutrales Molekül","Ein Edelgas-Ion"], correct:1, explanation:"Das Säure-Anion (z. B. Cl-) stammt aus der Säure und bleibt nach der Neutralisation in Lösung."},
+  {topic:"4.8", level:"hard", q:"Was passiert genau, wenn ein H3O+-Ion auf ein OH--Ion trifft?", options:["Sie reagieren nicht miteinander","Das H3O+-Ion gibt ein H+-Ion an das OH--Ion ab, es entstehen zwei Wassermoleküle","Es entsteht ein Salzkristall","Beide Ionen verschwinden ohne neue Stoffe"], correct:1, explanation:"H3O+ gibt ein H+-Ion an OH- ab, dadurch entstehen aus den beiden Ionen zwei neutrale Wassermoleküle (H2O)."},
+  {topic:"4.8", level:"hard", q:"Warum entstehen Blasen, wenn man Natron (Natriumhydrogencarbonat) mit Zitronensäure mischt?", options:["Es entsteht Wasserstoffgas durch Elektrolyse","Die Hydrogencarbonat-Anionen nehmen H+-Ionen auf, es entsteht Kohlensäure, die zu CO2 und Wasser zerfällt","Es findet eine Thermit-Reaktion statt","Natron verdampft sofort"], correct:1, explanation:"Die Hydrogencarbonat-Anionen reagieren mit den H+-Ionen der Säure zu Kohlensäure, welche in Kohlenstoffdioxid (Blasen) und Wasser zerfällt."}
+];
+
+var quizDeck = [];
+var quizIndex = 0;
+var quizScore = 0;
+var quizAnswered = false;
+
+document.getElementById('startQuizBtn').addEventListener('click', function() {
+  var topic = document.getElementById('quizTopicSelect').value;
+  var level = document.getElementById('quizLevelSelect').value;
+
+  quizDeck = [];
+  for (var i = 0; i < quizQuestions.length; i++) {
+    var q = quizQuestions[i];
+    var topicMatch = (topic === 'alle') || (q.topic === topic);
+    var levelMatch = (level === 'alle') || (q.level === level);
+    if (topicMatch && levelMatch) quizDeck.push(q);
+  }
+
+  if (quizDeck.length === 0) {
+    alert('Für diese Kombination gibt es keine Fragen. Bitte wähle eine andere Kombination.');
+    return;
+  }
+
+  quizDeck = shuffleArray(quizDeck);
+  quizIndex = 0;
+  quizScore = 0;
+  quizAnswered = false;
+
+  document.getElementById('quizSetup').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizArea').style.display = 'block';
+  renderQuizQuestion();
+});
+
+var levelText = {easy:"Leicht", medium:"Mittel", hard:"Schwierig"};
+
+function renderQuizQuestion() {
+  quizAnswered = false;
+  var q = quizDeck[quizIndex];
+  var html = '';
+  html += '<div class="quiz-question">';
+  html += '<div class="quiz-meta ' + q.level + '">Frage ' + (quizIndex + 1) + ' von ' + quizDeck.length + ' &middot; ' + levelText[q.level] + ' &middot; ' + (topicLabels[q.topic] || 'Allgemein') + '</div>';
+  html += '<h4>' + q.q + '</h4>';
+  html += '<div class="quiz-options">';
+  for (var i = 0; i < q.options.length; i++) {
+    html += '<div class="quiz-option" data-index="' + i + '">' + q.options[i] + '</div>';
+  }
+  html += '</div>';
+  html += '<div class="quiz-explanation" id="quizExplanation">' + q.explanation + '</div>';
+  html += '<div class="quiz-nav"><button id="nextQuestionBtn" disabled>' + (quizIndex === quizDeck.length - 1 ? 'Ergebnis anzeigen' : 'Nächste Frage') + '</button></div>';
+  html += '</div>';
+
+  document.getElementById('quizArea').innerHTML = html;
+
+  var options = document.querySelectorAll('.quiz-option');
+  for (var j = 0; j < options.length; j++) {
+    options[j].addEventListener('click', function() {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      var chosen = parseInt(this.getAttribute('data-index'));
+      var correctIndex = q.correct;
+      var allOptions = document.querySelectorAll('.quiz-option');
+      for (var k = 0; k < allOptions.length; k++) {
+        allOptions[k].className = 'quiz-option disabled';
+        if (k === correctIndex) {
+          allOptions[k].className += ' correct';
+        }
+      }
+      if (chosen !== correctIndex) {
+        this.className += ' incorrect';
+      } else {
+        quizScore++;
+      }
+      document.getElementById('quizExplanation').className = 'quiz-explanation show';
+      document.getElementById('nextQuestionBtn').disabled = false;
+    });
+  }
+
+  document.getElementById('nextQuestionBtn').addEventListener('click', function() {
+    if (quizIndex < quizDeck.length - 1) {
+      quizIndex++;
+      renderQuizQuestion();
+    } else {
+      showQuizResult();
+    }
+  });
+}
+
+function showQuizResult() {
+  document.getElementById('quizArea').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'block';
+  var percent = Math.round((quizScore / quizDeck.length) * 100);
+  document.getElementById('scoreRing').textContent = percent + '%';
+  document.getElementById('scoreText').textContent = 'Du hast ' + quizScore + ' von ' + quizDeck.length + ' Fragen richtig beantwortet.';
+}
+
+document.getElementById('restartQuizBtn').addEventListener('click', function() {
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizSetup').style.display = 'block';
+});
+
+</script>
+
+</body>
+</html>
